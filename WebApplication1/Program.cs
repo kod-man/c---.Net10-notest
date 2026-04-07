@@ -27,4 +27,12 @@ app.MapGet("/games/{id}", (int id) =>
     return game is not null ? Results.Ok(game) : Results.NotFound();
 });
 
+// create a new game
+app.MapPost("/games", (CreateGameDto newGame) =>
+{
+    var game = new GameDtos(games.Count + 1, newGame.Name, newGame.Genre, newGame.Price, newGame.ReleaseDate);
+    games.Add(game);
+    return Results.Created($"/games/{game.Id}", game);
+});
+
 app.Run();
